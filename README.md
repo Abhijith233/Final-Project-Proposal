@@ -46,21 +46,21 @@ The chicken reference genome selected for this project is the NCBI RefSeq assemb
 
 ## Repository organization
 
--   scripts/: Bash scripts for data acquisition and RNA-seq processing.
+-   `scripts/`: Bash scripts for data acquisition and RNA-seq processing.
 
--   doc/: Project proposal, progress report, and metadata.
+-   `doc/`: Project proposal, progress report, and metadata.
 
--   doc/metadata/: Sample and reference genome information.
+-   `doc/metadata/`: Sample and reference genome information.
 
--   data/fastq/: Raw sequencing data.
+-   `data/fastq/`: Raw sequencing data.
 
--   data/reference/: Reference genome and annotation files.
+-   `data/reference/`: Reference genome and annotation files.
 
--   results/: Outputs generated during the analysis.
+-   `results/`: Outputs generated during the analysis.
 
--   analysis/: Quarto document for statistical analysis and visualization.
+-   `analysis/`: Quarto document for statistical analysis and visualization.
 
--   protocol.md: Step-by-step instructions for reproducing the analysis.
+-   `protocol.md`: Step-by-step instructions for reproducing the analysis.
 
 ## Current project status
 
