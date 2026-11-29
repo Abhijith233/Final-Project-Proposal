@@ -121,8 +121,6 @@ The alignment outputs and alignment statistics will be stored in `results/star_a
 
 ## Step 7: Transcript expression quantification with Salmon
 
-## Step 7: Transcript expression quantification with Salmon
-
 The preliminary `scripts/salmon_quant.sh` script was adapted from GA5.
 
 Salmon will be used to quantify transcript expression for each sample.
