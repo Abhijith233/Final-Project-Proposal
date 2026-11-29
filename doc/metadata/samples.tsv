@@ -1,0 +1,7 @@
+sample_id	group	run_accession
+Mock_1	Mock	SRR37727303
+Mock_2	Mock	SRR37727302
+Mock_3	Mock	SRR37727301
+NDV_1	Infected	SRR37727300
+NDV_2	Infected	SRR37727299
+NDV_3	Infected	SRR37727298
