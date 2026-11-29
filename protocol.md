@@ -81,7 +81,27 @@ The `scripts/trimgalore.sh` script was adapted from GA5.
 
 Trim Galore will be used to remove adapters and low-quality bases from paired-end sequencing reads. FastQC will also be used to assess the quality of the trimmed reads.
 
-The trimmed reads and quality assessment reports will be stored in `results/trimgalore/`.
+``` bash
+# Define input and output directories
+fastq_dir=data/fastq
+outdir=results
+
+# Create output directory
+mkdir -p "$outdir"/trimgalore
+
+# Run Trim Galore for each sample
+for r1_fastq in "$fastq_dir"/*_R1.fastq.gz
+do
+    r2_fastq="${r1_fastq/_R1/_R2}"
+
+    sbatch scripts/trimgalore.sh \
+        "$r1_fastq" \
+        "$r2_fastq" \
+        "$outdir"/trimgalore
+done
+```
+
+Wait until all the `trimgalore` jobs have finished (check with `squeue -u $USER`) and check the Slurm logs for errors before moving on to the subsequent steps.
 
 ## Step 5: Creating a reference genome index with STAR
 
@@ -101,13 +121,37 @@ The alignment outputs and alignment statistics will be stored in `results/star_a
 
 ## Step 7: Transcript expression quantification with Salmon
 
+## Step 7: Transcript expression quantification with Salmon
+
 The preliminary `scripts/salmon_quant.sh` script was adapted from GA5.
 
 Salmon will be used to quantify transcript expression for each sample.
 
-The quantification outputs will be stored in `results/salmon_quant/`.
+The following commands represent the current read-based Salmon quantification approach adapted from GA5. This approach requires a separate Salmon transcriptome index.
 
-The final approach for integrating STAR alignment and Salmon quantification will be determined before executing this step
+``` bash
+# Define input and output directories
+fastq_dir=results/trimgalore
+index_dir=results/salmon_index
+outdir=results/salmon_quant
+
+# Create the output directory
+mkdir -p "$outdir"
+
+# Run Salmon quantification for each sample
+for r1_fastq in "$fastq_dir"/*_R1.fastq.gz
+do
+    r2_fastq="${r1_fastq/_R1/_R2}"
+
+    sbatch scripts/salmon_quant.sh \
+        "$r1_fastq" \
+        "$r2_fastq" \
+        "$index_dir" \
+        "$outdir"
+done
+```
+
+Wait until all the `salmon_quant` jobs have finished and check their Slurm logs for errors before moving on to Step 8.
 
 ## Step 8: Summarizing the results of all steps with MultiQC
 
