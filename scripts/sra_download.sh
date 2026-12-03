@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --account=PAS3493
 #SBATCH --cpus-per-task=4
-#SBATCH --time=1:00:00
+#SBATCH --time=4:00:00
 #SBATCH --output=slurm-sra_download-%j.out
 #SBATCH --mail-type=FAIL
 set -euo pipefail
@@ -16,6 +16,9 @@ SRATOOLS_CONTAINER=oras://community.wave.seqera.io/library/sra-tools:3.4.1--c9eb
 accession="$1"
 outdir="$2"
 
+# Define SRA directory
+sra_dir=data/sra
+
 # Initial logging
 echo "Starting script sra_download.sh"
 date
@@ -24,18 +27,31 @@ echo "Output dir:               $outdir"
 echo
 
 # Create the output dir if needed
-mkdir -p "$outdir"
+mkdir -p "$outdir" "$sra_dir"
 
 # Step 1: Download the data in NCBI's own format
-apptainer exec "$SRATOOLS_CONTAINER" prefetch "$accession"
+apptainer exec "$SRATOOLS_CONTAINER" prefetch \
+    --output-directory "$sra_dir"/"$accession" \
+    "$accession"
 
 # Step 2: Convert the data to FASTQ files
 # (Use --split-files to get separate files for forward and reverse reads)
 apptainer exec "$SRATOOLS_CONTAINER" fasterq-dump \
-    --split-files --threads 4 --outdir "$outdir" "$accession"
+    --split-files \
+    --threads 4 \
+    --outdir "$outdir" \
+    "$sra_dir"/"$accession"/"$accession".sra
+
+# Rename the FASTQ files
+mv "$outdir"/"${accession}_1.fastq" \
+    "$outdir"/"${accession}_R1.fastq"
+
+mv "$outdir"/"${accession}_2.fastq" \
+    "$outdir"/"${accession}_R2.fastq"
 
 # Compress the FASTQ files
-gzip "$outdir"/"$accession"*.fastq
+gzip "$outdir"/"${accession}_R1.fastq"
+gzip "$outdir"/"${accession}_R2.fastq"
 
 # Final logging
 echo

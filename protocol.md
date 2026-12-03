@@ -4,7 +4,7 @@
 
 -   Date created: 11/29/2026
 
--   Date last modified: 11/29/2026
+-   Date last modified: 12/3/2026
 
 -   This analysis will be run at the Pitzer cluster of the Ohio Supercomputer Center (<https://www.osc.edu>)
 
@@ -64,16 +64,6 @@ sbatch scripts/reference_download.sh \
 Wait until the reference download job has finished (check with `squeue -u $USER`) and check the Slurm log for errors.
 
 The downloaded package will contain the genomic FASTA, GTF annotation, GFF3 annotation and RNA FASTA files.
-
-``` bash
-# Define reference file paths
-ref_files="$ref_dir"/ncbi_dataset/data/GCF_016699485.2
-
-ref_genome="$ref_files"/GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.fna
-ref_gtf="$ref_files"/genomic.gtf
-ref_gff="$ref_files"/genomic.gff
-ref_transcripts="$ref_files"/rna.fna
-```
 
 ## Step 3: Raw read quality assessment with FastQC
 
