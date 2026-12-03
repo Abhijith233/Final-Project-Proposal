@@ -65,7 +65,15 @@ Wait until the reference download job has finished (check with `squeue -u $USER`
 
 The downloaded package will contain the genomic FASTA, GTF annotation, GFF3 annotation and RNA FASTA files.
 
-The exact paths of the extracted reference files will be defined after the download.
+``` bash
+# Define reference file paths
+ref_files="$ref_dir"/ncbi_dataset/data/GCF_016699485.2
+
+ref_genome="$ref_files"/GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.fna
+ref_gtf="$ref_files"/genomic.gtf
+ref_gff="$ref_files"/genomic.gff
+ref_transcripts="$ref_files"/rna.fna
+```
 
 ## Step 3: Raw read quality assessment with FastQC
 
