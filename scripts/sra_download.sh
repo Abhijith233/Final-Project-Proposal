@@ -31,7 +31,7 @@ mkdir -p "$outdir" "$sra_dir"
 
 # Step 1: Download the data in NCBI's own format
 apptainer exec "$SRATOOLS_CONTAINER" prefetch \
-    --output-directory "$sra_dir"/"$accession" \
+    --output-directory "$sra_dir" \
     "$accession"
 
 # Step 2: Convert the data to FASTQ files
