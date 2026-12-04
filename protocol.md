@@ -50,9 +50,22 @@ The `scripts/sra_download.sh` script was developed based on the SRA Toolkit exam
 
 The sample accessions are available in `doc/metadata/samples.tsv`.
 
-The SRA files will be downloaded into `data/sra/` using prefetch and converted into paired end FASTQ files using fasterq-dump.
+The SRA files will be downloaded into `data/sra/` using `prefetch` and converted into paired-end FASTQ files using `fasterq-dump`.
 
 The FASTQ files will be renamed using the `_R1` and `_R2` filename conventions, compressed using `gzip`, and stored in `data/fastq/`.
+
+``` bash
+# Download the raw sequencing data for one sample
+sbatch scripts/sra_download.sh \
+    SRR37727303 \
+    "$fastq_dir"
+```
+
+Repeat the command for each of the remaining samples using the corresponding SRA run accessions provided in `doc/metadata/samples.tsv`.
+
+Wait until all the SRA download jobs have finished (check with `squeue -u $USER`) and check the Slurm logs for errors.
+
+All six samples were successfully downloaded and converted into 12 compressed paired-end FASTQ files, with a total size of approximately 31 GB.
 
 ## Step 2: Download the chicken reference genome and annotation files from NCBI
 
@@ -66,6 +79,8 @@ sbatch scripts/reference_download.sh \
 Wait until the reference download job has finished (check with `squeue -u $USER`) and check the Slurm log for errors.
 
 The downloaded package will contain the genomic FASTA, GTF annotation, GFF3 annotation and RNA FASTA files.
+
+The reference genome and annotation files were successfully downloaded and extracted into `data/reference/`.
 
 ## Step 3: Raw read quality assessment with FastQC
 
@@ -182,7 +197,6 @@ The statistical analysis and visualizations will be documented in `analysis/gene
 
 ## Pending workflow development
 
--   Test the data acquisition scripts.
 -   Develop and test the FastQC script.
 -   Review Trim galore script.
 -   Develop STAR indexing and alignment scripts.
