@@ -4,7 +4,7 @@
 
 -   Date created: 11/29/2026
 
--   Date last modified: 12/3/2026
+-   Date last modified: 12/4/2026
 
 -   This analysis will be run at the Pitzer cluster of the Ohio Supercomputer Center (<https://www.osc.edu>)
 
@@ -46,11 +46,13 @@ outdir=results
 
 ## Step 1: Raw sequencing data acquisition
 
-The `scripts/sra_download.sh` script has been developed based on the SRA Toolkit example.
+The `scripts/sra_download.sh` script was developed based on the SRA Toolkit example and revised based on the feedback.
 
 The sample accessions are available in `doc/metadata/samples.tsv`.
 
-Before running this step, the Slurm resource allocations, temporary storage requirements and output filename conventions will be reviewed.
+The SRA files will be downloaded into `data/sra/` using prefetch and converted into paired end FASTQ files using fasterq-dump.
+
+The FASTQ files will be renamed using the `_R1` and `_R2` filename conventions, compressed using `gzip`, and stored in `data/fastq/`.
 
 ## Step 2: Download the chicken reference genome and annotation files from NCBI
 
@@ -180,9 +182,10 @@ The statistical analysis and visualizations will be documented in `analysis/gene
 
 ## Pending workflow development
 
--   Finalize and test the data acquisition scripts.
--   Develop the FastQC script.
--   Review input and output filename conventions.
+-   Test the data acquisition scripts.
+-   Develop and test the FastQC script.
+-   Review Trim galore script.
 -   Develop STAR indexing and alignment scripts.
+-   Finalize salmon quantification approach.
 -   Develop the R and Quarto analysis.
 -   Test the complete workflow and update this protocol.
