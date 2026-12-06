@@ -86,9 +86,20 @@ The reference genome and annotation files were successfully downloaded and extra
 
 FastQC will be used to assess the quality of the raw paired-end sequencing reads before trimming.
 
-A standalone `scripts/fastqc.sh` script will be developed for this step.
+The `scripts/fastqc.sh` script was adapted from class materials and modified to support Slurm batch job submission.
 
-The quality assessment reports will be stored in `results/fastqc/`.
+``` bash
+# Run FastQC for one FASTQ file
+sbatch scripts/fastqc.sh \
+    data/fastq/SRR37727303_R1.fastq.gz \
+    results/fastqc
+```
+
+Repeat the command for the remaining FASTQ files.
+
+Wait until all the FastQC jobs have finished and check the Slurm logs for errors.
+
+FastQC successfully generated 12 HTML reports and 12 ZIP archives, which are stored in `results/fastqc/`.
 
 ## Step 4: Read trimming with TrimGalore
 
@@ -197,7 +208,6 @@ The statistical analysis and visualizations will be documented in `analysis/gene
 
 ## Pending workflow development
 
--   Develop and test the FastQC script.
 -   Review Trim galore script.
 -   Develop STAR indexing and alignment scripts.
 -   Finalize salmon quantification approach.
