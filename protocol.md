@@ -184,27 +184,22 @@ The following commands represent the current read-based Salmon quantification ap
 
 ``` bash
 # Define input and output directories
-fastq_dir=results/trimgalore
-index_dir=results/salmon_index
-outdir=results/salmon_quant
+bam_dir=results/star_align
+outdir=results/salmon
 
 # Create the output directory
 mkdir -p "$outdir"
 
 # Run Salmon quantification for each sample
-for r1_fastq in "$fastq_dir"/*_R1.fastq.gz
+for bam in "$bam_dir"/*_Aligned.toTranscriptome.out.bam
 do
-    r2_fastq="${r1_fastq/_R1/_R2}"
-
     sbatch scripts/salmon_quant.sh \
-        "$r1_fastq" \
-        "$r2_fastq" \
-        "$index_dir" \
+        "$bam" \
         "$outdir"
 done
 ```
 
-Wait until all the `salmon_quant` jobs have finished and check their Slurm logs for errors before moving on to Step 8.
+Wait until all the `salmon_quant` jobs have finished and check their Slurm logs for errors.
 
 ## Step 8: Summarizing the results of all steps with MultiQC
 
