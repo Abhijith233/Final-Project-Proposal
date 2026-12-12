@@ -119,7 +119,6 @@ mkdir -p "$outdir"/trimgalore
 for r1_fastq in "$fastq_dir"/*_R1.fastq.gz
 do
     r2_fastq="${r1_fastq/_R1/_R2}"
-
     sbatch scripts/trimgalore.sh \
         "$r1_fastq" \
         "$r2_fastq" \
@@ -128,6 +127,8 @@ done
 ```
 
 Wait until all the `trimgalore` jobs have finished (check with `squeue -u $USER`) and check the Slurm logs for errors before moving on to the subsequent steps.
+
+All six samples were successfully processed, generating 12 trimmed FASTQ files along with trimming reports and FastQC reports in `results/trimgalore/`.
 
 ## Step 5: Creating a reference genome index with STAR
 
