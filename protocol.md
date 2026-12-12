@@ -153,11 +153,26 @@ The reference genome index was successfully generated and stored in `results/sta
 
 ## Step 6: Read alignment with STAR
 
-The trimmed paired-end sequencing reads will be aligned to the chicken reference genome using STAR.
+The `scripts/star_align.sh` script was developed to align trimmed paired-end sequencing reads to the chicken reference genome using the previously generated STAR genome index.
 
-The `scripts/star_align.sh` script will be developed for this step.
+A container containing STAR and gzip was used to enable the decompression of compressed FASTQ files using `zcat`. The transcriptome-coordinate BAM files will be used for subsequent quantification with Salmon.
 
-The alignment outputs and alignment statistics will be stored in `results/star_align/`.
+``` bash
+# Align the trimmed reads for each sample
+for r1_fastq in results/trimgalore/*_R1.fastq.gz
+do
+    r2_fastq="${r1_fastq/_R1/_R2}"
+    sbatch scripts/star_align.sh \
+        "$r1_fastq" \
+        "$r2_fastq" \
+        results/star_index \
+        results/star_align
+done
+```
+
+Wait until all STAR alignment jobs have finished (check with `squeue -u $USER`) and check the Slurm logs for errors.
+
+All six samples were successfully aligned. The alignment files and alignment statistics are stored in `results/star_align/`.
 
 ## Step 7: Transcript expression quantification with Salmon
 
