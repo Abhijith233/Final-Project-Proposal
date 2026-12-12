@@ -132,11 +132,24 @@ All six samples were successfully processed, generating 12 trimmed FASTQ files a
 
 ## Step 5: Creating a reference genome index with STAR
 
-A STAR index will be generated using the chicken reference genome FASTA and GTF annotation files.
+The `scripts/star_index.sh` script was developed to generate a STAR genome index using the chicken reference genome FASTA and GTF annotation files.
 
-The `scripts/star_index.sh` script will be developed for this step.
+The `sjdbOverhang` parameter was set to 149 based on the original read length of 150 bp. The `genomeSAindexNbases` parameter was set to 13 based on the size of the chicken reference genome and the recommendation provided by STAR.
 
-The reference genome index will be stored in `results/star_index/`.
+``` bash
+# Define the reference directory
+ref_dir=data/reference/ncbi_dataset/data/GCF_016699485.2
+
+# Generate the STAR genome index
+sbatch scripts/star_index.sh\
+"$ref_dir"/GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.fna \
+    "$ref_dir"/genomic.gtf\
+results/star_index
+```
+
+Wait until the STAR indexing job has finished and check the Slurm log for errors.
+
+The reference genome index was successfully generated and stored in `results/star_index/`. This index will be used for the alignment of all six samples..
 
 ## Step 6: Read alignment with STAR
 
