@@ -6,7 +6,7 @@ This project aims to analyze changes in host gene expression in chicken HD11 cel
 
 ## Dataset
 
-The publicly available RNA-seq dataset will be obtained from the NCBI.
+The publicly available RNA-seq dataset was obtained from the NCBI.
 
 -   GEO accession: GSE325611
 
@@ -22,9 +22,9 @@ The publicly available RNA-seq dataset will be obtained from the NCBI.
 
 ## Reference genome
 
-The chicken reference genome selected for this project is the NCBI RefSeq assembly GCF_016699485.2 (bGalGal1.mat.broiler.GRCg7b). The genomic sequence, GTF annotation, GFF3 annotation and transcript sequences will be obtained using NCBI Datasets.
+The chicken reference genome selected for this project is the NCBI RefSeq assembly GCF_016699485.2 (bGalGal1.mat.broiler.GRCg7b). The genomic sequence, GTF annotation, GFF3 annotation and transcript sequences were obtained using NCBI Datasets.
 
-## Planned workflow
+## Analysis workflow
 
 1.  Download raw sequencing data using SRA Toolkit.
 
@@ -64,4 +64,12 @@ The chicken reference genome selected for this project is the NCBI RefSeq assemb
 
 ## Current project status
 
-The project is currently under development. Sample metadata and reference genome selection have been completed. Preliminary scripts for data acquisition, reference genome download, read trimming, transcript quantification and report summarization have been developed.
+The RNA-seq analysis has been completed for all six samples. Differential gene expression analysis identified 377 significantly differentially expressed genes (adjusted p-value \< 0.05), including 256 upregulated and 121 downregulated genes in NDV-infected cells compared with mock-infected cells. The analysis includes principal component analysis, a volcano plot and a heatmap of the top 30 differentially expressed genes.
+
+## Reproducing the analysis
+
+Detailed instructions for reproducing the complete RNA-seq workflow are provided in `protocol.md`. The differential gene expression analysis is provided in `gene_expression.qmd`.
+
+## Generative AI usage
+
+ChatGPT was used to assist with integrating STAR alignment outputs into Salmon for transcript quantification, implementing tximport for gene-level quantification and generating a heatmap to visualize differentially expressed genes. The scripts to download SRA and STAR were modified using suggestions from ChatGPT.
