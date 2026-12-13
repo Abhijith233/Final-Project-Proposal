@@ -68,8 +68,9 @@ The RNA-seq analysis has been completed for all six samples. Differential gene e
 
 ## Reproducing the analysis
 
-Detailed instructions for reproducing the complete RNA-seq workflow are provided in `protocol.md`. The differential gene expression analysis is provided in `gene_expression.qmd`.
+Detailed instructions for reproducing the complete RNA-seq workflow are provided in `protocol.md`. The differential gene expression analysis is provided in `gene_expression.qmd`. 
+The workflow was tested using a clone of Github repository. All workflow stages were successfully intialized and completed without errors.
 
 ## Generative AI usage
 
-ChatGPT was used to assist with integrating STAR alignment outputs into Salmon for transcript quantification, implementing tximport for gene-level quantification and generating a heatmap to visualize differentially expressed genes. The scripts to download SRA and STAR were modified using suggestions from ChatGPT.
+ChatGPT was used to assist with integrating STAR alignment outputs into Salmon for transcript quantification, implementing tximport for gene-level quantification and generating a heatmap to visualize differentially expressed genes. The scripts to download SRA, STAR genome indexing and alignment were modified using suggestions from ChatGPT.

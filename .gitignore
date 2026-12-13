@@ -2,4 +2,3 @@ data/
 results/
 slurm-*.out
 analysis/*.html
-analysis/*.html
